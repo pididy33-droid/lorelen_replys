@@ -1,2 +1,2 @@
-aiogr
+aiogram
 aiosqlite
