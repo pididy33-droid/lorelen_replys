@@ -1,0 +1,2 @@
+aiogr
+aiosqlite
