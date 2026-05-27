@@ -1,5 +1,3 @@
-import os
-
-BOT_TOKEN: str = os.environ.get("BOT_TOKEN", "")
-GROUP_ID: int = int(os.environ.get("GROUP_ID", "0"))
+BOT_TOKEN: str = "8982824144:AAE-yhq3qHneSjDo4xKBrxI-Pyt3ZbnSi88"
+GROUP_ID: int = -1003952821969
 ANTISPAM_DELAY: int = 3
