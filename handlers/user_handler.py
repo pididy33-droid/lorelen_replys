@@ -29,9 +29,9 @@ def format_user_info(message: Message) -> str:
     full_name = user.full_name or "—"
 
     return (
-        f"📨 <b>Новое сообщение от пользователя</b>\n"
+        f"📨 <b>Yangi xabar</b>\n"
         f"{'─' * 30}\n"
-        f"👤 <b>Имя:</b> {full_name}\n"
+        f"👤 <b>Ism:</b> {full_name}\n"
         f"🔗 <b>Username:</b> {username}\n"
         f"🆔 <b>User ID:</b> <code>{user.id}</code>\n"
         f"{'─' * 30}\n"
@@ -80,14 +80,14 @@ async def cmd_start(message: Message) -> None:
     )
 
     await message.answer(
-        f"👋 Привет, <b>{user.first_name}</b>!\n\n"
-        "Я помогу вам связаться с нашей командой.\n\n"
-        "📝 <b>Напишите ваше сообщение</b>, и мы ответим вам как можно скорее.\n\n"
-        "Поддерживаются:\n"
-        "• 💬 Текстовые сообщения\n"
-        "• 🖼 Фотографии\n"
-        "• 🎤 Голосовые сообщения\n"
-        "• 📄 Документы"
+        f"👋 Assalom aleykum, <b>{user.first_name}</b>!\n\n"
+        "Men sizga jamoamiz bilan bog'lanishga yordam beramiz\n\n"
+        "📝 <b>Xabaringizni qoldiring</b>, va biz sizga tez orada javob qaytarishga xarakat qilamiz.\n\n"
+        "Formatlar ni qabul qilamiz:\n"
+        "• 💬 Textli xabar\n"
+        "• 🖼 Rasimlar\n"
+        "• 🎤 Ovozli xabarlar\n"
+        "• 📄 Documentllar"
     )
 
 
@@ -101,22 +101,22 @@ async def handle_text(message: Message, bot: Bot) -> None:
     wait_time = await check_antispam(user_id)
     if wait_time:
         await message.answer(
-            f"⏳ Пожалуйста, подождите ещё <b>{wait_time:.1f} сек.</b> перед отправкой."
+            f"⏳ Iltimos kutib turing <b>{wait_time:.1f} sek.</b> dan keyin jonatiladi."
         )
         return
 
     await update_antispam_time(user_id, time.time())
 
-    caption = format_user_info(message) + f"💬 <b>Сообщение:</b>\n{message.text}"
+    caption = format_user_info(message) + f"💬 <b>Xabar:</b>\n{message.text}"
 
     try:
         sent = await bot.send_message(chat_id=GROUP_ID, text=caption)
         await send_to_group_and_map(bot, user_id, sent)
-        await message.answer("✅ Ваше сообщение отправлено! Ожидайте ответа.")
+        await message.answer("✅ Xabaringiz jo'natildi! Javobini kuting.")
         logger.info(f"Текст от {user_id} переслан в группу (msg_id={sent.message_id})")
     except Exception as e:
         logger.error(f"Ошибка при отправке текста в группу: {e}")
-        await message.answer("❌ Произошла ошибка. Попробуйте позже.")
+        await message.answer("❌ Xatolik yuz berdi. Qayta urinib koring.")
 
 
 # ─── Фото ──────────────────────────────────────────────────────────────────
@@ -148,11 +148,11 @@ async def handle_photo(message: Message, bot: Bot) -> None:
             caption=header,
         )
         await send_to_group_and_map(bot, user_id, sent)
-        await message.answer("✅ Фото отправлено! Ожидайте ответа.")
+        await message.answer("✅ Rasimingiz jo'natildi! Javobini kuting.")
         logger.info(f"Фото от {user_id} переслано в группу (msg_id={sent.message_id})")
     except Exception as e:
         logger.error(f"Ошибка при отправке фото в группу: {e}")
-        await message.answer("❌ Произошла ошибка. Попробуйте позже.")
+        await message.answer("❌ Xatolik yuz berdi. Qayta urinib koring.")
 
 
 # ─── Голосовые сообщения ───────────────────────────────────────────────────
@@ -179,13 +179,13 @@ async def handle_voice(message: Message, bot: Bot) -> None:
             caption=header,
         )
         await send_to_group_and_map(bot, user_id, sent)
-        await message.answer("✅ Голосовое сообщение отправлено! Ожидайте ответа.")
+        await message.answer("✅ Ovozli xabaringiz jo'natildi! Javobini kuting.")
         logger.info(
             f"Голосовое от {user_id} переслано в группу (msg_id={sent.message_id})"
         )
     except Exception as e:
         logger.error(f"Ошибка при отправке голосового в группу: {e}")
-        await message.answer("❌ Произошла ошибка. Попробуйте позже.")
+        await message.answer("❌ Xatolik yuz berdi. Qayta urinib koring.")
 
 
 # ─── Документы ─────────────────────────────────────────────────────────────
@@ -218,10 +218,10 @@ async def handle_document(message: Message, bot: Bot) -> None:
             caption=header,
         )
         await send_to_group_and_map(bot, user_id, sent)
-        await message.answer("✅ Документ отправлен! Ожидайте ответа.")
+        await message.answer("✅ Dacument jo'natildi! Javobini kuting.")
         logger.info(
             f"Документ от {user_id} переслан в группу (msg_id={sent.message_id})"
         )
     except Exception as e:
         logger.error(f"Ошибка при отправке документа в группу: {e}")
-        await message.answer("❌ Произошла ошибка. Попробуйте позже.")
+        await message.answer("❌ Xatolik yuz berdi. Qayta urinib koring.")
